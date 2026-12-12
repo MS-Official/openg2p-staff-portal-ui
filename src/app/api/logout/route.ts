@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '../_lib/requireAuth';
 import { getBackendConfig } from '../_lib/backend-config';
+import { isDemoMode } from '../_lib/demo';
 
 export async function GET(req: NextRequest) {
+    if (isDemoMode()) return NextResponse.redirect(new URL('/', req.url));
+
     const auth = requireAuth(req);
     if (auth instanceof NextResponse) return auth;
 
