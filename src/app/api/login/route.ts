@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getBackendConfig } from '../_lib/backend-config';
+import { isDemoMode } from '../_lib/demo';
 
 export async function GET(req: NextRequest) {
     const redirectUri = req.nextUrl.searchParams.get('redirect_uri') || '/';
+
+    if (isDemoMode()) return NextResponse.redirect(new URL('/', req.url));
 
     const backendConfig = getBackendConfig()
     const iamUrl = `${backendConfig.iamUrl}${"/auth/start_authentication_transaction"}`;
